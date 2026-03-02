@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Prise de Rendez-vous Médicale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            color: #1e293b;
+        }
+
+        .nav-bar {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            border-top: 4px solid #2563eb;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .card.blue {
+            border-top-color: #2563eb;
+        }
+
+        .card.green {
+            border-top-color: #16a34a;
+        }
+
+        .card.purple {
+            border-top-color: #9333ea;
+        }
+
+        .card.orange {
+            border-top-color: #ea580c;
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .card-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        a:hover {
+            background: #1d4ed8;
+            transform: translateX(3px);
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-success {
+            background: #16a34a;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        .btn-warning {
+            background: #ea580c;
+        }
+
+        .btn-warning:hover {
+            background: #c2410c;
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 6px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .info-item h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+
+        .info-item p {
+            color: #64748b;
+            font-size: 0.95em;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #16a34a;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #60a5fa;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border: 1px solid #ea580c;
+            border-left: 4px solid #ea580c;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            color: #92400e;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border: 1px solid #16a34a;
+            border-left: 4px solid #16a34a;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            color: #166534;
+        }
+
+        .code-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .nav-bar {
+                padding: 10px 15px;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-brand">🏥 Clinique Médicale</div>
+            <div>Version 1.0.0 - Février 2026</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <h1>Application de Prise de Rendez-vous</h1>
+            <p>Gestion complète des rendez-vous médicaux</p>
+        </header>
+
+        <!-- MAIN ACTIONS -->
+        <div class="grid">
+            <div class="card blue">
+                <div class="card-icon">👨‍⚕️</div>
+                <h2>Pour les Patients</h2>
+                <p>Prenez un rendez-vous médical en ligne de manière simple et rapide.</p>
+                <div class="card-links">
+                    <a href="index.php" class="btn-success">Aller à la Réservation</a>
+                </div>
+            </div>
+
+            <div class="card purple">
+                <div class="card-icon">🔐</div>
+                <h2>Administrateur</h2>
+                <p>Gérez les rendez-vous et les médecins. Connectez-vous pour accéder.</p>
+                <div class="card-links">
+                    <a href="login.php" class="btn-secondary">Accès Admin</a>
+                </div>
+            </div>
+
+            <div class="card green">
+                <div class="card-icon">⚙️</div>
+                <h2>Configuration</h2>
+                <p>Configurez l'application et créez les comptes administrateur.</p>
+                <div class="card-links">
+                    <a href="setup.php" class="btn-success">Assistant Setup</a>
+                </div>
+            </div>
+
+            <div class="card orange">
+                <div class="card-icon">📚</div>
+                <h2>Documentation</h2>
+                <p>Consultez les guides et la documentation complète.</p>
+                <div class="card-links">
+                    <a href="documentation.html">Guide Complet</a>
+                    <a href="diagnostic.html" class="btn-secondary">Tests de Diagnostic</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT SECTION -->
+        <div class="section">
+            <h2>À Propos de l'Application</h2>
+            
+            <div class="success-box">
+                <strong>✅ Installation Complète!</strong><br>
+                L'application est entièrement opérationnelle et prête à l'emploi.
+            </div>
+
+            <p>Il s'agit d'une application web complète de gestion de rendez-vous médicaux pour la Cardiologie et la Pédiatrie. Elle comprend:</p>
+
+            <h3 style="margin-top: 25px; color: #2563eb;">Fonctionnalités pour les Patients:</h3>
+            <ul class="feature-list">
+                <li>Formulaire de prise de rendez-vous intuitif</li>
+                <li>Sélection de la spécialité (Cardiologie, Pédiatrie)</li>
+                <li>Choix du médecin et de la date/heure</li>
+                <li>Validation complète des données</li>
+                <li>Confirmation par email automatique</li>
+                <li>Interface responsive (mobile-friendly)</li>
+            </ul>
+
+            <h3 style="margin-top: 25px; color: #2563eb;">Fonctionnalités Administrateur:</h3>
+            <ul class="feature-list">
+                <li>Tableau de bord avec statistiques en temps réel</li>
+                <li>Gestion complète des rendez-vous (CRUD)</li>
+                <li>Recherche et filtrage avancés</li>
+                <li>Gestion des médecins</li>
+                <li>Modification du statut des rendez-vous</li>
+                <li>Système d'authentification sécurisé</li>
+            </ul>
+        </div>
+
+        <!-- TECHNOLOGY STACK -->
+        <div class="section">
+            <h2>Stack Technologique</h2>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Backend</h3>
+                    <p><strong>PHP 7.4+</strong><br>
+                    Traitement des formulaires et API REST</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Base de Données</h3>
+                    <p><strong>MySQL 5.7+</strong><br>
+                    Stockage sécurisé des données</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Frontend</h3>
+                    <p><strong>HTML5, CSS3, JavaScript</strong><br>
+                    Interface responsive et interactive</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Serveur</h3>
+                    <p><strong>Apache</strong><br>
+                    Contrôle d'accès avec .htaccess</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK START -->
+        <div class="section">
+            <h2>🚀 Démarrage Rapide</h2>
+            
+            <h3>Étape 1: Créer la Base de Données</h3>
+            <ol>
+                <li>Ouvrez phpMyAdmin: <code>http://localhost/phpmyadmin</code></li>
+                <li>Créez une base de données: <code>clinic_appointments</code></li>
+                <li>Importez le fichier <code>database.sql</code></li>
+            </ol>
+
+            <h3 style="margin-top: 20px;">Étape 2: Exécuter le Setup</h3>
+            <ol>
+                <li>Accédez à <a href="setup.php" style="display: inline-block; padding: 2px 6px;">setup.php</a></li>
+                <li>Vérifiez la base de données</li>
+                <li>Créez un compte administrateur</li>
+            </ol>
+
+            <h3 style="margin-top: 20px;">Étape 3: Utiliser l'Application</h3>
+            <ol>
+                <li><strong>Patients:</strong> <a href="index.php" style="display: inline-block; padding: 2px 6px;">http://localhost/MN_RV/</a></li>
+                <li><strong>Admin:</strong> <a href="login.php" style="display: inline-block; padding: 2px 6px;">http://localhost/MN_RV/login.php</a></li>
+            </ol>
+
+            <div class="success-box" style="margin-top: 20px;">
+                <strong>ℹ️ Identifiants par Défaut:</strong><br>
+                Utilisateur: <code>admin</code><br>
+                Mot de passe: <code>admin123</code><br>
+                <small>(À changer après la première connexion)</small>
+            </div>
+        </div>
+
+        <!-- FILES CREATED -->
+        <div class="section">
+            <h2>📁 Fichiers Créés</h2>
+
+            <h3>Fichiers PHP (Backend)</h3>
+            <div class="code-box">
+index.php
+admin.php
+login.php
+setup.php
+config.php
+process_appointment.php
+api_admin.php
+auth.php
+setup_handler.php
+test_diagnostic.php
+            </div>
+
+            <h3 style="margin-top: 20px;">Fichiers JavaScript</h3>
+            <div class="code-box">
+script.js
+admin.js
+            </div>
+
+            <h3 style="margin-top: 20px;">Fichiers CSS</h3>
+            <div class="code-box">
+styles.css
+            </div>
+
+            <h3 style="margin-top: 20px;">Files de Configuration</h3>
+            <div class="code-box">
+database.sql
+.htaccess
+            </div>
+
+            <h3 style="margin-top: 20px;">Documentation</h3>
+            <div class="code-box">
+README.txt
+INSTALLATION.md
+SUMMARY.txt
+documentation.html
+diagnostic.html
+index.html (this file)
+            </div>
+
+            <p style="margin-top: 20px; color: #64748b;">
+                <strong>Total: 20+ fichiers créés</strong> avec une architecture professionnelle et bien organisée.
+            </p>
+        </div>
+
+        <!-- FEATURES -->
+        <div class="section">
+            <h2>✨ Fonctionnalités Clés</h2>
+
+            <h3>Sécurité</h3>
+            <ul class="feature-list">
+                <li>Requêtes SQL préparées (protection injection SQL)</li>
+                <li>Validation côté client et serveur</li>
+                <li>Mots de passe hashés avec bcrypt</li>
+                <li>Sessions sécurisées</li>
+                <li>Headers de sécurité HTTP</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">Performance</h3>
+            <ul class="feature-list">
+                <li>Base de données optimisée avec index</li>
+                <li>CSS et JavaScript compressés</li>
+                <li>Cache HTTP configuré</li>
+                <li>Requêtes asynchrones</li>
+            </ul>
+
+            <h3 style="margin-top: 20px;">Accessibilité</h3>
+            <ul class="feature-list">
+                <li>Design responsive (mobile, tablette, desktop)</li>
+                <li>Validation en temps réel</li>
+                <li>Feedback utilisateur claire</li>
+                <li>Interface intuitive</li>
+            </ul>
+        </div>
+
+        <!-- NEXT STEPS -->
+        <div class="section">
+            <h2>Prochaines Étapes</h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>1. Configurer la Base</h3>
+                    <p>Allez à <a href="setup.php">setup.php</a> pour créer la base et l'admin.</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>2. Tester le Patient</h3>
+                    <p>Remplissez le formulaire sur <a href="index.php">index.php</a>.</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>3. Accéder l'Admin</h3>
+                    <p>Allez à <a href="login.php">login.php</a> avec vos identifiants.</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>4. Customiser</h3>
+                    <p>Modifiez les horaires, spécialités et médecins selon vos besoins.</p>
+                </div>
+            </div>
+
+            <div class="warning-box" style="margin-top: 20px;">
+                <strong>⚠️ Important:</strong> Avant de déployer en production, changez tous les mots de passe par défaut et activez HTTPS.
+            </div>
+        </div>
+
+        <!-- DOCUMENTATION LINKS -->
+        <div class="section">
+            <h2>📖 Documentation</h2>
+
+            <p>Consultez nos guides pour plus d'informations:</p>
+
+            <div class="grid" style="margin-top: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <h3>📘 Guide Complet</h3>
+                    <p>Documentation détaillée de toutes les fonctionnalités.</p>
+                    <a href="documentation.html" style="display: inline-block; margin-top: 10px;">Lire</a>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <h3>🔍 Tests Diagnostic</h3>
+                    <p>Vérifiez la configuration de votre système.</p>
+                    <a href="diagnostic.html" style="display: inline-block; margin-top: 10px;">Tester</a>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <h3>📋 README</h3>
+                    <p>Documentation générale et FAQ.</p>
+                    <a href="README.txt" style="display: inline-block; margin-top: 10px;" target="_blank">Consulter</a>
+                </div>
+
+                <div style="background: white; padding: 20px; border-radius: 6px; border: 1px solid #e2e8f0;">
+                    <h3>⚡ Démarrage Rapide</h3>
+                    <p>Installation en 5 minutes.</p>
+                    <a href="INSTALLATION.md" style="display: inline-block; margin-top: 10px;" target="_blank">Voir</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="section" style="background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); color: white; text-align: center;">
+            <h2 style="color: white; border-color: rgba(255,255,255,0.2);">Prêt à Commencer?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin: 20px 0;">Suivez le guide de démarrage rapide ou consultez la documentation.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <a href="setup.php" style="background: white; color: #2563eb;">Configuration Initiale</a>
+                <a href="index.php" style="background: rgba(255,255,255,0.2); border: 2px solid white;">Accès Patient</a>
+                <a href="login.php" style="background: rgba(255,255,255,0.2); border: 2px solid white;">Accès Admin</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Application de Prise de Rendez-vous Médicale</p>
+        <p>Développée avec PHP, MySQL, HTML5, CSS3 et JavaScript</p>
+        <p><a href="documentation.html">Documentation</a> | <a href="diagnostic.html">Diagnostic</a> | <a href="README.txt" target="_blank">README</a></p>
+    </footer>
+</body>
+</html>

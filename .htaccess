@@ -1,0 +1,56 @@
+# ==================== SECURITY HEADERS ====================
+<IfModule mod_headers.c>
+    # Prevent X-Frame-Clickjacking
+    Header always append X-Frame-Options "SAMEORIGIN"
+    
+    # Prevent Mime type sniffing
+    Header always append X-Content-Type-Options "nosniff"
+    
+    # Enable XSS Protection
+    Header always append X-XSS-Protection "1; mode=block"
+    
+    # Content Security Policy (Basic)
+    Header always append Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';"
+</IfModule>
+
+# ==================== CACHE CONTROL ====================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # CSS and JavaScript files
+    ExpiresByType text/css "access 1 month"
+    ExpiresByType application/javascript "access 1 month"
+    ExpiresByType text/javascript "access 1 month"
+    
+    # Images
+    ExpiresByType image/jpeg "access 1 year"
+    ExpiresByType image/gif "access 1 year"
+    ExpiresByType image/png "access 1 year"
+    
+    # Default
+    ExpiresDefault "access 2 days"
+</IfModule>
+
+# ==================== COMPRESSION ====================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml
+    AddOutputFilterByType DEFLATE text/css text/javascript
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/xml
+</IfModule>
+
+# ==================== URL REWRITING ====================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Prevent access to hidden files
+    RewriteRule "^\." - [F]
+    RewriteRule "^\..*$" - [F]
+</IfModule>
+
+# ==================== MIME TYPES ====================
+<IfModule mod_mime.c>
+    AddType application/javascript js
+    AddType text/css css
+</IfModule>

@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - Clinique Médicale</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #f8fafc;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            display: inline-block;
+            padding: 12px 24px;
+            background: white;
+            color: #2563eb;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .section {
+            background: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #1e293b;
+            margin: 20px 0 10px 0;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .highlight {
+            background: #fef3c7;
+            padding: 15px;
+            border-left: 4px solid #ea580c;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .info {
+            background: #dbeafe;
+            padding: 15px;
+            border-left: 4px solid #0284c7;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .success {
+            background: #dcfce7;
+            padding: 15px;
+            border-left: 4px solid #16a34a;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            margin: 10px 5px 10px 0;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background: #64748b;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-success {
+            background: #16a34a;
+        }
+
+        .btn-success:hover {
+            background: #15803d;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .card h4 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: block;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🏥 Application de Prise de Rendez-vous</h1>
+        <p>Documentation Complète - Clinique Médicale</p>
+    </header>
+
+    <div class="container">
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#installation">Installation</a>
+            <a href="#utilisation">Utilisation</a>
+            <a href="#fonctionnalites">Fonctionnalités</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+
+        <!-- SECTION ACCUEIL -->
+        <section id="accueil" class="section">
+            <h2>Bienvenue!</h2>
+            <p>Cette application complète permet la gestion des rendez-vous médicaux pour la Cardiologie et la Pédiatrie.</p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>🚀 Application Moderne</h4>
+                    <p>Interface responsive et intuitive construite avec PHP, HTML, CSS et JavaScript.</p>
+                </div>
+                <div class="card">
+                    <h4>📊 Gestion Complète</h4>
+                    <p>Gérez les rendez-vous, les médecins et consultez les statistiques en temps réel.</p>
+                </div>
+                <div class="card">
+                    <h4>🔒 Sécurisée</h4>
+                    <p>Validation complète des données et requêtes préparées pour éviter les injections SQL.</p>
+                </div>
+                <div class="card">
+                    <h4>📧 Notifications</h4>
+                    <p>Confirmation par email automatique pour chaque rendez-vous réservé.</p>
+                </div>
+            </div>
+
+            <h3>Liens Rapides</h3>
+            <a href="index.php" class="btn">Accès Patient</a>
+            <a href="setup.php" class="btn btn-success">Configuration Initiale</a>
+            <a href="login.php" class="btn btn-secondary">Accès Admin</a>
+        </section>
+
+        <!-- SECTION INSTALLATION -->
+        <section id="installation" class="section">
+            <h2>Installation et Configuration</h2>
+
+            <h3>1️⃣ Création de la Base de Données</h3>
+            <p>Plusieurs méthodes pour créer la base de données:</p>
+
+            <h4>Méthode A: phpMyAdmin (Recommandé)</h4>
+            <ol>
+                <li>Ouvrez <code>http://localhost/phpmyadmin</code></li>
+                <li>Créez une nouvelle base de données: <code>clinic_appointments</code></li>
+                <li>Allez dans l'onglet Importer</li>
+                <li>Sélectionnez <code>database.sql</code></li>
+                <li>Cliquez sur Exécuter</li>
+            </ol>
+
+            <h4>Méthode B: Ligne de Commande</h4>
+            <pre><code>mysql -u root < "C:\xampp\htdocs\MN_RV\database.sql"</code></pre>
+
+            <h4>Méthode C: Via le Setup Assistant</h4>
+            <ol>
+                <li>Accédez à <code>http://localhost/MN_RV/setup.php</code></li>
+                <li>Suivez les instructions à l'écran</li>
+            </ol>
+
+            <h3>2️⃣ Vérification de la Configuration</h3>
+            <p>Ouvrez le fichier <code>config.php</code> et vérifiez:</p>
+            <pre><code>$host = 'localhost';
+$dbname = 'clinic_appointments';
+$username = 'root';
+$password = '';  # Laissez vide si pas de mot de passe</code></pre>
+
+            <h3>3️⃣ Lancement XAMPP</h3>
+            <ol>
+                <li>Ouvrez le Control Panel XAMPP</li>
+                <li>Cliquez sur "Start" pour Apache</li>
+                <li>Cliquez sur "Start" pour MySQL</li>
+            </ol>
+
+            <h3>4️⃣ Accès à l'Application</h3>
+            <ul>
+                <li><strong>Patient:</strong> <a href="http://localhost/MN_RV/" target="_blank">http://localhost/MN_RV/</a></li>
+                <li><strong>Admin:</strong> <a href="http://localhost/MN_RV/login.php" target="_blank">http://localhost/MN_RV/login.php</a></li>
+                <li><strong>Setup:</strong> <a href="http://localhost/MN_RV/setup.php" target="_blank">http://localhost/MN_RV/setup.php</a></li>
+            </ul>
+
+            <div class="success">
+                <strong>✅ Configuration Complète!</strong><br>
+                Vous pouvez maintenant utiliser l'application complètement.
+            </div>
+        </section>
+
+        <!-- SECTION UTILISATION -->
+        <section id="utilisation" class="section">
+            <h2>Utilisation</h2>
+
+            <h3>Pour les Patients</h3>
+            <ol>
+                <li>Accédez à <code>http://localhost/MN_RV/</code></li>
+                <li>Remplissez le formulaire avec vos informations personnelles</li>
+                <li>Sélectionnez votre spécialité:
+                    <ul>
+                        <li>Cardiologie</li>
+                        <li>Pédiatrie</li>
+                    </ul>
+                </li>
+                <li>Choisissez un médecin disponible</li>
+                <li>Sélectionnez une date et heure</li>
+                <li>Décrivez le motif de votre consultation</li>
+                <li>Cliquez sur "Confirmer le rendez-vous"</li>
+                <li>Vous recevrez une confirmation par email</li>
+            </ol>
+
+            <h3>Pour les Administrateurs</h3>
+
+            <h4>Connexion</h4>
+            <p>Accédez à <code>http://localhost/MN_RV/login.php</code> et connectez-vous avec:</p>
+            <ul>
+                <li><strong>Utilisateur:</strong> admin</li>
+                <li><strong>Mot de passe:</strong> admin123</li>
+            </ul>
+
+            <h4>Tableau de Bord</h4>
+            <ul>
+                <li>Visualisez les statistiques en temps réel</li>
+                <li>Consultez les 5 derniers rendez-vous</li>
+                <li>Accédez aux répartitions par spécialité</li>
+            </ul>
+
+            <h4>Gestion des Rendez-vous</h4>
+            <ul>
+                <li><strong>Rechercher:</strong> Utilisez le champ de recherche pour trouver des patients</li>
+                <li><strong>Filtrer:</strong> Triez par statut (En attente, Confirmé, Complété, Annulé)</li>
+                <li><strong>Éditer:</strong> Changez le statut et ajoutez des notes</li>
+                <li><strong>Supprimer:</strong> Supprimez les rendez-vous obsolètes</li>
+            </ul>
+
+            <h4>Gestion des Médecins</h4>
+            <ul>
+                <li><strong>Ajouter:</strong> Cliquez sur "Ajouter un Médecin" et remplissez le formulaire</li>
+                <li><strong>Modifier:</strong> Cliquez sur "Éditer" pour mettre à jour les informations</li>
+                <li><strong>Supprimer:</strong> Supprimez les médecins inactifs</li>
+            </ul>
+
+            <h4>Statistiques</h4>
+            <ul>
+                <li>Nombre total de rendez-vous</li>
+                <li>Répartition par spécialité</li>
+                <li>Répartition par statut</li>
+            </ul>
+        </section>
+
+        <!-- SECTION FONCTIONNALITÉS -->
+        <section id="fonctionnalites" class="section">
+            <h2>Fonctionnalités</h2>
+
+            <h3>Interface Patient</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonctionnalité</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Formulaire Intuitif</td>
+                        <td>Interface simple et accessible pour tous</td>
+                    </tr>
+                    <tr>
+                        <td>Validation en Temps Réel</td>
+                        <td>Messages d'erreur immédiats et clairs</td>
+                    </tr>
+                    <tr>
+                        <td>Sélection du Médecin</td>
+                        <td>Choix du médecin selon la spécialité</td>
+                    </tr>
+                    <tr>
+                        <td>Planning Disponible</td>
+                        <td>Sélección de date et heure flexibles</td>
+                    </tr>
+                    <tr>
+                        <td>Confirmation Email</td>
+                        <td>Notification automatique après réservation</td>
+                    </tr>
+                    <tr>
+                        <td>Design Responsive</td>
+                        <td>Compatible avec tous les appareils</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Interface Administrateur</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fonctionnalité</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tableau de Bord</td>
+                        <td>Vue d'ensemble avec statistiques en temps réel</td>
+                    </tr>
+                    <tr>
+                        <td>Gestion CRUD Rendez-vous</td>
+                        <td>Créer, lire, modifier, supprimer des rendez-vous</td>
+                    </tr>
+                    <tr>
+                        <td>Recherche et Filtrage</td>
+                        <td>Trouvez facilement les rendez-vous</td>
+                    </tr>
+                    <tr>
+                        <td>Gestion des Médecins</td>
+                        <td>Ajouter, modifier, supprimer des médecins</td>
+                    </tr>
+                    <tr>
+                        <td>Statistiques Détaillées</td>
+                        <td>Rapports par spécialité et statut</td>
+                    </tr>
+                    <tr>
+                        <td>Authentification</td>
+                        <td>Systèmes de login sécurisé</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Sécurité</h3>
+            <ul>
+                <li>✅ Requêtes SQL préparées (anti-injection)</li>
+                <li>✅ Validation côté serveur</li>
+                <li>✅ Validation côté client</li>
+                <li>✅ Mots de passe hashés</li>
+                <li>✅ Sessions sécurisées</li>
+            </ul>
+        </section>
+
+        <!-- SECTION FAQ -->
+        <section id="faq" class="section">
+            <h2>Questions Fréquemment Posées</h2>
+
+            <h3>❓ Comment accéder à la page admin?</h3>
+            <p>Accédez à <code>http://localhost/MN_RV/login.php</code> et connectez-vous avec admin/admin123 (par défaut).</p>
+
+            <h3>❓ Les emails de confirmation ne s'envoient pas. Que faire?</h3>
+            <p>Vérifiez la configuration SMTP dans <code>php.ini</code> ou utilisez un service externe comme SendGrid.</p>
+
+            <h3>❓ Comment changer le mot de passe admin?</h3>
+            <p>Via la base de données:<br>
+            <code>UPDATE admin_users SET password = PASSWORD('nouveau_mot_de_passe') WHERE username = 'admin';</code></p>
+
+            <h3>❓ Comment ajouter plus de spécialités?</h3>
+            <p>Modifiez les options dans <code>index.php</code> et <code>script.js</code></p>
+
+            <h3>❓ Comment faire une sauvegarde de la base de données?</h3>
+            <p>Via phpMyAdmin: Sélectionnez la base → Exporter → Format SQL</p>
+
+            <h3>❓ Comment déployer en production?</h3>
+            <p>Voir les recommandations de sécurité dans la documentation (HTTPS, authentification renforcée, etc.)</p>
+
+            <div class="info">
+                Pour plus de questions, consultez le fichier README.txt dans le dossier MN_RV.
+            </div>
+        </section>
+
+        <!-- SECTION FICHIERS -->
+        <section class="section">
+            <h2>Structure des Fichiers</h2>
+            <pre><code>MN_RV/
+├── index.php                 # Page d'accueil & formulaire
+├── admin.php                 # Interface administrateur
+├── login.php                 # Connexion admin
+├── setup.php                 # Assistant de configuration
+├── config.php                # Configuration BD
+├── process_appointment.php    # Traitement formulaires
+├── api_admin.php             # API REST admin
+├── auth.php                  # Authentification
+├── setup_handler.php         # Gestion setup
+├── script.js                 # JavaScript client
+├── admin.js                  # JavaScript admin
+├── styles.css                # Feuilles de styles
+├── database.sql              # Script SQL
+├── .htaccess                 # Sécurité serveur
+├── README.txt                # Documentation
+├── INSTALLATION.md           # Guide installation
+└── index.html                # Cette documentation</code></pre>
+        </section>
+
+        <section class="section">
+            <h2>Support Technique</h2>
+            <p>En cas de problème:</p>
+            <ol>
+                <li>Vérifiez que MySQL et Apache sont actifs</li>
+                <li>Consultez les logs d'erreur PHP</li>
+                <li>Utilisez F12 pour consulter la console JavaScript</li>
+                <li>Vérifiez les permissions de fichiers</li>
+                <li>Testez la connexion à la base de données</li>
+            </ol>
+
+            <div class="highlight">
+                <strong>⚠️ Important:</strong> Avant de déployer en production, changez tous les mots de passe par défaut et activez HTTPS.
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Application de Gestion de Rendez-vous Médicaux</p>
+        <p>Créée avec PHP, HTML, CSS et JavaScript</p>
+    </footer>
+</body>
+</html>
